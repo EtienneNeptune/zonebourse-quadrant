@@ -545,21 +545,13 @@
       <div class="eyebrow">Quadrant Zonebourse · Market Regime Intelligence</div>
       <div class="hero-grid">
         <div>
-          <h1><span class="gradient-text">Une page de restitution digne d’un produit.</span></h1>
+          <h1><span class="gradient-text">Quadrant Zonebourse</span></h1>
           <p>
-            Charge le dossier exporté par ton script Python et la page reconstruit automatiquement les deux quadrants :
-            <strong>actions</strong> et <strong>activités</strong>. Les bulles du quadrant actions affichent désormais les <strong>noms des sociétés</strong>
-            issus des CSV de ranking ou, si besoin, du fichier <code>constituents_sp500.csv</code>.
+            Le dashboard charge automatiquement les fichiers présents dans le dossier <code>quadrant_zonebourse_s_p_500</code>
+            du repo et reconstruit les deux quadrants : <strong>actions</strong> et <strong>activités</strong>.
+            Les bulles du quadrant actions affichent les <strong>noms des sociétés</strong> plutôt que les tickers.
           </p>
-          <div class="toolbar">
-            <label class="file-input-label" for="folderPicker">Charger le dossier d’exports</label>
-            <input id="folderPicker" type="file" webkitdirectory multiple />
-            <label class="file-input-label" for="constituentsPicker">Charger le CSV constituents</label>
-            <input id="constituentsPicker" type="file" accept=".csv" />
-            <button class="btn" id="loadDemoBtn" type="button">Charger une démo intégrée</button>
-            <span class="hint">Aucun chemin en dur nécessaire.</span>
           </div>
-        </div>
         <div class="stats">
           <div class="stat">
             <div class="stat-label">Univers couvert</div>
@@ -578,8 +570,8 @@
           </div>
           <div class="stat">
             <div class="stat-label">État du chargement</div>
-            <div class="stat-value" id="statState">Demo</div>
-            <div class="stat-sub" id="statStateSub">La page peut fonctionner avec démo ou fichiers réels.</div>
+            <div class="stat-value" id="statState">Auto</div>
+            <div class="stat-sub" id="statStateSub">Chargement automatique depuis le repo GitHub Pages.</div>
           </div>
         </div>
       </div>
@@ -633,7 +625,7 @@
         </section>
       </div>
 
-
+      
     </div>
 
     <div class="foot" id="statusBar">Zonebourse Quadrant · prototype HTML premium</div>
@@ -755,6 +747,7 @@
     };
 
     let currentData = structuredClone(demoData);
+    const DATA_DIR = './quadrant_zonebourse_s_p_500';
     let constituentsMap = new Map();
 
     const folderPicker = document.getElementById('folderPicker');
@@ -944,12 +937,7 @@
         .replaceAll("'", '&#039;');
     }
 
-    async function loadFolder(files) {
-      const byName = new Map();
-      for (const file of files) {
-        byName.set(file.name, file);
-      }
-
+    async function loadAutoData() {
       const required = [
         'activity_quadrant.json',
         'ranking_bull_winners.csv',
@@ -958,18 +946,19 @@
         'ranking_bear_losers.csv'
       ];
 
-      const missing = required.filter(name => !byName.has(name));
-      if (missing.length) {
-        setStatus(`Fichiers manquants : ${missing.join(', ')}`);
-        return;
-      }
+      const fetchText = async (name) => {
+        const response = await fetch(`${DATA_DIR}/${name}`, { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`Impossible de charger ${name} (${response.status})`);
+        }
+        return await response.text();
+      };
 
-      const jsonText = await byName.get('activity_quadrant.json').text();
-      const activityJson = JSON.parse(jsonText);
+      const activityJson = JSON.parse(await fetchText('activity_quadrant.json'));
 
       const rankings = {};
       for (const bucket of ['bull_winners', 'bear_winners', 'bull_losers', 'bear_losers']) {
-        const csvText = await byName.get(`ranking_${bucket}.csv`).text();
+        const csvText = await fetchText(`ranking_${bucket}.csv`);
         rankings[bucket] = parseCSV(csvText).map(row => ({
           ticker: row.ticker,
           name: row.name,
@@ -978,16 +967,16 @@
       }
 
       let universe = null;
-      if (byName.has('counts_by_stock.csv')) {
-        const countsRows = parseCSV(await byName.get('counts_by_stock.csv').text());
+      try {
+        const countsRows = parseCSV(await fetchText('counts_by_stock.csv'));
         universe = countsRows.length || null;
-      }
+      } catch (_) {}
 
       let lookback = null;
-      if (byName.has('daily_percentile_thresholds.csv')) {
-        const dailyRows = parseCSV(await byName.get('daily_percentile_thresholds.csv').text());
+      try {
+        const dailyRows = parseCSV(await fetchText('daily_percentile_thresholds.csv'));
         lookback = dailyRows.length || null;
-      }
+      } catch (_) {}
 
       const topN = Math.max(...Object.values(rankings).map(arr => arr.length));
 
@@ -998,41 +987,43 @@
           universe,
           lookback,
           topN,
-          sourceState: 'Loaded',
-          sourceStateSub: `${files.length} fichier(s) lus depuis le dossier sélectionné.`
+          sourceState: 'Live',
+          sourceStateSub: `Chargé automatiquement depuis ${DATA_DIR}`
         }
       };
 
-      setStatus('Dossier chargé avec succès. Les noms affichés dans le quadrant actions viennent des CSV de ranking ou du fichier constituents chargé séparément.');
+      setStatus(`Données chargées automatiquement depuis ${DATA_DIR}`);
       renderAll();
     }
 
-    async function loadConstituents(file) {
-      if (!file) return;
-      const rows = parseCSV(await file.text());
-      constituentsMap = new Map(rows.map(r => [r.ticker, r.name]));
-      setStatus(`CSV constituents chargé : ${rows.length} lignes. Mapping ticker → nom disponible.`);
-      renderAll();
+    async function loadAutoConstituents() {
+      try {
+        const response = await fetch('./constituents_sp500.csv', { cache: 'no-store' });
+        if (!response.ok) {
+          setStatus('constituents_sp500.csv introuvable, utilisation des noms présents dans les CSV de ranking.');
+          return;
+        }
+        const rows = parseCSV(await response.text());
+        constituentsMap = new Map(rows.map(r => [r.ticker, r.name]));
+        setStatus(`Mapping constituents chargé : ${rows.length} lignes.`);
+        renderAll();
+      } catch (_) {
+        setStatus('Impossible de charger constituents_sp500.csv automatiquement.');
+      }
     }
 
-    folderPicker.addEventListener('change', async (event) => {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-      await loadFolder(files);
-    });
-
-    constituentsPicker.addEventListener('change', async (event) => {
-      const file = event.target.files?.[0];
-      await loadConstituents(file);
-    });
-
-    loadDemoBtn.addEventListener('click', () => {
-      currentData = structuredClone(demoData);
-      setStatus('Démo intégrée chargée.');
+    async function boot() {
       renderAll();
-    });
+      await loadAutoConstituents();
+      try {
+        await loadAutoData();
+      } catch (error) {
+        console.error(error);
+        setStatus(`Chargement automatique impossible. Vérifie que le dossier ${DATA_DIR} est bien à côté du HTML dans le repo.`);
+      }
+    }
 
-    renderAll();
+    boot();
   </script>
 </body>
 </html>
