@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quadrant Zonebourse</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-2: #0c1728;
+      --panel: rgba(12, 23, 40, 0.82);
+      --panel-2: rgba(17, 31, 53, 0.78);
+      --line: rgba(146, 175, 221, 0.16);
+      --line-strong: rgba(146, 175, 221, 0.28);
+      --text: #edf4ff;
+      --muted: #9eb3d2;
+      --soft: #c9d8ef;
+      --green: #4ee7a8;
+      --green-2: #14b86f;
+      --red: #ff7b93;
+      --red-2: #e1476a;
+      --gold: #ffd76e;
+      --cyan: #76d7ff;
+      --shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+      --radius: 24px;
+      --max: 1440px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at top left, rgba(74, 118, 255, 0.14), transparent 28%),
+        radial-gradient(circle at top right, rgba(0, 220, 170, 0.12), transparent 24%),
+        linear-gradient(180deg, #07111f 0%, #081523 42%, #09101b 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(0,0,0,0.1));
+    }
+
+    .wrap {
+      width: min(calc(100% - 40px), var(--max));
+      margin: 0 auto;
+      padding: 28px 0 60px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(13, 24, 41, 0.92), rgba(10, 18, 32, 0.82));
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      padding: 34px;
+      backdrop-filter: blur(18px);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -10% -25% auto;
+      width: 440px;
+      height: 440px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(83, 144, 255, 0.22), transparent 64%);
+      filter: blur(18px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(118, 215, 255, 0.2);
+      background: rgba(118, 215, 255, 0.08);
+      color: var(--soft);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.95fr;
+      gap: 26px;
+      align-items: end;
+      margin-top: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(40px, 5vw, 72px);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      max-width: 900px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #c7e2ff 45%, #7beac7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 760px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+      border-radius: 20px;
+      padding: 18px;
+      min-height: 110px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .stat-sub {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .toolbar {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn, .file-input-label {
+      border: 1px solid var(--line-strong);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn:hover, .file-input-label:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,0.28);
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.05));
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    input[type="file"] { display: none; }
+
+    .layout {
+      margin-top: 28px;
+      display: block;
+    }
+
+    .stack {
+      display: grid;
+      gap: 24px;
+    }
+
+    .panel {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, var(--panel), var(--panel-2));
+      backdrop-filter: blur(16px);
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 16px;
+      padding: 24px 24px 0;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: -0.03em;
+    }
+
+    .panel-subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 700px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 12px;
+      background: rgba(255,255,255,0.03);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      box-shadow: 0 0 18px currentColor;
+    }
+
+    .dot.green { color: var(--green); background: currentColor; }
+    .dot.red { color: var(--red); background: currentColor; }
+    .dot.gold { color: var(--gold); background: currentColor; }
+    .dot.cyan { color: var(--cyan); background: currentColor; }
+
+    .quadrant {
+      padding: 22px;
+    }
+
+    .quad-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      min-height: 760px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+      background:
+        linear-gradient(rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+        radial-gradient(circle at top left, rgba(78, 231, 168, 0.06), transparent 34%),
+        radial-gradient(circle at top right, rgba(118, 215, 255, 0.09), transparent 34%),
+        radial-gradient(circle at bottom left, rgba(255, 215, 110, 0.06), transparent 34%),
+        radial-gradient(circle at bottom right, rgba(255, 123, 147, 0.08), transparent 34%),
+        #0a1424;
+    }
+
+    .quad-grid::before,
+    .quad-grid::after {
+      content: "";
+      position: absolute;
+      background: rgba(255,255,255,0.08);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .quad-grid::before {
+      left: 50%; top: 0; width: 1px; height: 100%; transform: translateX(-0.5px);
+    }
+
+    .quad-grid::after {
+      top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-0.5px);
+    }
+
+    .axis-label {
+      position: absolute;
+      z-index: 3;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(237, 244, 255, 0.64);
+      background: rgba(7, 17, 31, 0.82);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 999px;
+      padding: 8px 12px;
+      backdrop-filter: blur(10px);
+    }
+
+    .axis-top { top: 14px; left: 50%; transform: translateX(-50%); }
+    .axis-bottom { bottom: 14px; left: 50%; transform: translateX(-50%); }
+    .axis-left { left: 14px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: left top; }
+    .axis-right { right: 14px; top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: right top; }
+
+    .quad-cell {
+      position: relative;
+      padding: 24px;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .cell-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cell-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--soft);
+      opacity: 0.8;
+    }
+
+    .cell-title {
+      margin: 4px 0 0;
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+
+    .cell-summary {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.65;
+      min-height: 46px;
+    }
+
+    .ticker-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-start;
+      min-height: 190px;
+    }
+
+    .bubble {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+      min-width: 84px;
+      min-height: 84px;
+      max-width: 132px;
+      padding: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.15), rgba(255,255,255,0.03) 60%, rgba(255,255,255,0.01));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 18px 40px rgba(0,0,0,0.16);
+      text-align: center;
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+    }
+
+    .bubble-name {
+      font-size: 11px;
+      line-height: 1.15;
+      font-weight: 700;
+      color: #f8fbff;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .bubble-meta {
+      font-size: 10px;
+      color: var(--muted);
+      line-height: 1.15;
+    }
+
+    .themes {
+      display: grid;
+      gap: 10px;
+    }
+
+    .theme-chip {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .theme-chip strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .theme-chip p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .side-panel {
+      padding: 24px;
+    }
+
+    .cards {
+      display: grid;
+      gap: 14px;
+    }
+
+    .mini-card {
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.035);
+    }
+
+    .mini-card .mini-title {
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .mini-card .mini-value {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .mini-card .mini-text {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .status {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+      color: var(--soft);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .foot {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    @media (max-width: 1180px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+      .quad-grid {
+        min-height: 980px;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .wrap {
+        width: min(calc(100% - 20px), var(--max));
+      }
+      .hero, .quadrant, .side-panel {
+        padding: 18px;
+      }
+      .panel-head {
+        padding: 18px 18px 0;
+        flex-direction: column;
+      }
+      .quad-grid {
+        display: block;
+        min-height: auto;
+      }
+      .quad-grid::before, .quad-grid::after, .axis-label {
+        display: none;
+      }
+      .quad-cell {
+        min-height: 420px;
+        border-bottom: 1px solid rgba(255,255,255,0.06);
+      }
+      .quad-cell:last-child {
+        border-bottom: none;
+      }
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Quadrant Zonebourse · Market Regime Intelligence</div>
+      <div class="hero-grid">
+        <div>
+          <h1><span class="gradient-text">Une page de restitution digne d’un produit.</span></h1>
+          <p>
+            Charge le dossier exporté par ton script Python et la page reconstruit automatiquement les deux quadrants :
+            <strong>actions</strong> et <strong>activités</strong>. Les bulles du quadrant actions affichent désormais les <strong>noms des sociétés</strong>
+            issus des CSV de ranking ou, si besoin, du fichier <code>constituents_sp500.csv</code>.
+          </p>
+          <div class="toolbar">
+            <label class="file-input-label" for="folderPicker">Charger le dossier d’exports</label>
+            <input id="folderPicker" type="file" webkitdirectory multiple />
+            <label class="file-input-label" for="constituentsPicker">Charger le CSV constituents</label>
+            <input id="constituentsPicker" type="file" accept=".csv" />
+            <button class="btn" id="loadDemoBtn" type="button">Charger une démo intégrée</button>
+            <span class="hint">Aucun chemin en dur nécessaire.</span>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Univers couvert</div>
+            <div class="stat-value" id="statUniverse">503</div>
+            <div class="stat-sub">Nombre de constituants détectés.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Fenêtre d’analyse</div>
+            <div class="stat-value" id="statLookback">120</div>
+            <div class="stat-sub">Séances analysées dans le quadrant.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Top par case</div>
+            <div class="stat-value" id="statTopN">10</div>
+            <div class="stat-sub">Nombre de sociétés affichées par régime / tail.</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">État du chargement</div>
+            <div class="stat-value" id="statState">Demo</div>
+            <div class="stat-sub" id="statStateSub">La page peut fonctionner avec démo ou fichiers réels.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="stack">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Quadrant actions</h2>
+              <div class="panel-subtitle">
+                Lecture instantanée des sociétés qui reviennent le plus souvent dans les extrêmes de distribution,
+                séparées entre marché haussier et marché baissier.
+              </div>
+            </div>
+            <div class="legend">
+              <div class="legend-chip"><span class="dot green"></span> Winners en marché haussier</div>
+              <div class="legend-chip"><span class="dot cyan"></span> Winners en marché baissier</div>
+              <div class="legend-chip"><span class="dot gold"></span> Losers en marché haussier</div>
+              <div class="legend-chip"><span class="dot red"></span> Losers en marché baissier</div>
+            </div>
+          </div>
+          <div class="quadrant">
+            <div class="quad-grid" id="stocksQuadrant">
+              <div class="axis-label axis-top">Fréquence d’apparition dans le 90e percentile</div>
+              <div class="axis-label axis-bottom">Fréquence d’apparition dans le 10e percentile</div>
+              <div class="axis-label axis-left">Marché haussier</div>
+              <div class="axis-label axis-right">Marché baissier</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Quadrant activités</h2>
+              <div class="panel-subtitle">
+                Agrégation sémantique des descriptions business des tops de chaque case, pour remonter les natures d’activités dominantes.
+              </div>
+            </div>
+          </div>
+          <div class="quadrant">
+            <div class="quad-grid" id="activitiesQuadrant">
+              <div class="axis-label axis-top">Activités liées aux surperformances</div>
+              <div class="axis-label axis-bottom">Activités liées aux sous-performances</div>
+              <div class="axis-label axis-left">Marché haussier</div>
+              <div class="axis-label axis-right">Marché baissier</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+
+    </div>
+
+    <div class="foot" id="statusBar">Zonebourse Quadrant · prototype HTML premium</div>
+  </div>
+
+  <script>
+    const BUCKET_CONFIG = {
+      bull_winners: {
+        kicker: 'Marché haussier · Winners',
+        title: 'Surperformeurs en marché haussier',
+        colorClass: 'green'
+      },
+      bear_winners: {
+        kicker: 'Marché baissier · Winners',
+        title: 'Surperformeurs en marché baissier',
+        colorClass: 'cyan'
+      },
+      bull_losers: {
+        kicker: 'Marché haussier · Losers',
+        title: 'Sous-performeurs en marché haussier',
+        colorClass: 'gold'
+      },
+      bear_losers: {
+        kicker: 'Marché baissier · Losers',
+        title: 'Sous-performeurs en marché baissier',
+        colorClass: 'red'
+      }
+    };
+
+    const demoData = {
+      rankings: {
+        bull_winners: [
+          { ticker: 'NVDA', name: 'NVIDIA', frequency: 21 },
+          { ticker: 'META', name: 'Meta Platforms', frequency: 19 },
+          { ticker: 'AVGO', name: 'Broadcom', frequency: 18 },
+          { ticker: 'MSFT', name: 'Microsoft', frequency: 16 },
+          { ticker: 'LLY', name: 'Eli Lilly', frequency: 15 },
+          { ticker: 'AMZN', name: 'Amazon', frequency: 14 },
+          { ticker: 'ORCL', name: 'Oracle', frequency: 13 },
+          { ticker: 'PANW', name: 'Palo Alto Networks', frequency: 12 },
+          { ticker: 'ANET', name: 'Arista Networks', frequency: 12 },
+          { ticker: 'AMD', name: 'Advanced Micro Devices', frequency: 11 }
+        ],
+        bear_winners: [
+          { ticker: 'WMT', name: 'Walmart', frequency: 17 },
+          { ticker: 'COST', name: 'Costco Wholesale', frequency: 16 },
+          { ticker: 'KO', name: 'Coca-Cola', frequency: 15 },
+          { ticker: 'JNJ', name: 'Johnson & Johnson', frequency: 14 },
+          { ticker: 'PG', name: 'Procter & Gamble', frequency: 14 },
+          { ticker: 'PEP', name: 'PepsiCo', frequency: 13 },
+          { ticker: 'CL', name: 'Colgate-Palmolive', frequency: 12 },
+          { ticker: 'MRK', name: 'Merck & Co.', frequency: 12 },
+          { ticker: 'TMO', name: 'Thermo Fisher Scientific', frequency: 11 },
+          { ticker: 'MCD', name: 'McDonald\'s', frequency: 10 }
+        ],
+        bull_losers: [
+          { ticker: 'XOM', name: 'Exxon Mobil', frequency: 15 },
+          { ticker: 'CVX', name: 'Chevron', frequency: 14 },
+          { ticker: 'MRNA', name: 'Moderna', frequency: 13 },
+          { ticker: 'PFE', name: 'Pfizer', frequency: 12 },
+          { ticker: 'F', name: 'Ford Motor', frequency: 12 },
+          { ticker: 'GM', name: 'General Motors', frequency: 11 },
+          { ticker: 'FCX', name: 'Freeport-McMoRan', frequency: 10 },
+          { ticker: 'SLB', name: 'Schlumberger', frequency: 10 },
+          { ticker: 'KMI', name: 'Kinder Morgan', frequency: 9 },
+          { ticker: 'BAX', name: 'Baxter International', frequency: 9 }
+        ],
+        bear_losers: [
+          { ticker: 'TSLA', name: 'Tesla', frequency: 24 },
+          { ticker: 'AMD', name: 'Advanced Micro Devices', frequency: 18 },
+          { ticker: 'CRM', name: 'Salesforce', frequency: 17 },
+          { ticker: 'ADBE', name: 'Adobe', frequency: 15 },
+          { ticker: 'SNPS', name: 'Synopsys', frequency: 14 },
+          { ticker: 'SHOP', name: 'Shopify', frequency: 13 },
+          { ticker: 'NOW', name: 'ServiceNow', frequency: 12 },
+          { ticker: 'INTU', name: 'Intuit', frequency: 11 },
+          { ticker: 'CDNS', name: 'Cadence Design Systems', frequency: 10 },
+          { ticker: 'DDOG', name: 'Datadog', frequency: 9 }
+        ]
+      },
+      activities: {
+        bull_winners: {
+          executive_summary: 'Les gagnants en marché haussier sont dominés par les plateformes logicielles, l’IA et les semi-conducteurs de performance.',
+          themes: [
+            { label: 'IA et accélérateurs', keywords: ['GPU', 'AI infrastructure', 'datacenter'], rationale: '', companies: ['NVDA', 'AVGO'] },
+            { label: 'Plateformes logicielles', keywords: ['cloud', 'productivity', 'enterprise software'], rationale: '', companies: ['MSFT', 'META'] },
+            { label: 'Innovation santé', keywords: ['biotech', 'therapeutics', 'obesity'], rationale: '', companies: ['LLY'] }
+          ]
+        },
+        bear_winners: {
+          executive_summary: 'En marché baissier, la résistance se concentre sur les franchises défensives et la consommation essentielle.',
+          themes: [
+            { label: 'Consommation défensive', keywords: ['retail', 'staples', 'mass market'], rationale: '', companies: ['WMT', 'COST', 'KO', 'PG'] },
+            { label: 'Santé défensive', keywords: ['pharma', 'devices', 'healthcare'], rationale: '', companies: ['JNJ'] }
+          ]
+        },
+        bull_losers: {
+          executive_summary: 'Les sous-performeurs en marché haussier regroupent des poches cycliques ou en transition narrative.',
+          themes: [
+            { label: 'Énergie traditionnelle', keywords: ['oil', 'gas', 'upstream'], rationale: '', companies: ['XOM', 'CVX'] },
+            { label: 'Transition pharma', keywords: ['vaccines', 'pipeline reset'], rationale: '', companies: ['MRNA', 'PFE'] }
+          ]
+        },
+        bear_losers: {
+          executive_summary: 'Les perdants en marché baissier sont majoritairement des valeurs de duration longue et de croissance sensible aux multiples.',
+          themes: [
+            { label: 'Croissance à duration longue', keywords: ['high multiple', 'software', 'growth'], rationale: '', companies: ['CRM', 'ADBE', 'SNPS'] },
+            { label: 'Tech bêta élevé', keywords: ['EV', 'chips', 'cyclical tech'], rationale: '', companies: ['TSLA', 'AMD'] }
+          ]
+        }
+      },
+      meta: {
+        universe: 503,
+        lookback: 120,
+        topN: 10,
+        sourceState: 'Demo',
+        sourceStateSub: 'Charge tes fichiers exportés pour remplacer la démonstration.'
+      }
+    };
+
+    let currentData = structuredClone(demoData);
+    let constituentsMap = new Map();
+
+    const folderPicker = document.getElementById('folderPicker');
+    const constituentsPicker = document.getElementById('constituentsPicker');
+    const loadDemoBtn = document.getElementById('loadDemoBtn');
+    const statusBox = document.getElementById('statusBox');
+
+    function setStatus(message) {
+      if (statusBox) {
+        statusBox.innerHTML = message;
+      }
+      const statusBar = document.getElementById('statusBar');
+      if (statusBar) {
+        statusBar.textContent = message;
+      }
+      console.log('[Quadrant Zonebourse]', message);
+    }
+
+    function parseCSV(text) {
+      const lines = text.replace(/\r/g, '').split('\n').filter(Boolean);
+      if (!lines.length) return [];
+      const headers = splitCSVLine(lines[0]).map(x => x.trim());
+      return lines.slice(1).map(line => {
+        const values = splitCSVLine(line);
+        const row = {};
+        headers.forEach((h, i) => row[h] = (values[i] ?? '').trim());
+        return row;
+      });
+    }
+
+    function splitCSVLine(line) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const char = line[i];
+        if (char === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (char === ',' && !inQuotes) {
+          result.push(current);
+          current = '';
+        } else {
+          current += char;
+        }
+      }
+      result.push(current);
+      return result;
+    }
+
+    function normalizeName(value) {
+      return (value || '').replace(/^\s+|\s+$/g, '');
+    }
+
+    function hydrateNames(rows) {
+      return rows.map(row => {
+        const fromRow = normalizeName(row.name || row.Name || '');
+        const fromMap = normalizeName(constituentsMap.get(row.ticker) || '');
+        const displayName = fromRow || fromMap || row.ticker;
+        return { ...row, name: displayName };
+      });
+    }
+
+    function renderAll() {
+      renderMeta(currentData.meta || {});
+      renderStocksQuadrant(currentData.rankings || {});
+      renderActivitiesQuadrant(currentData.activities || {});
+    }
+
+    function renderMeta(meta) {
+      document.getElementById('statUniverse').textContent = meta.universe ?? '—';
+      document.getElementById('statLookback').textContent = meta.lookback ?? '—';
+      document.getElementById('statTopN').textContent = meta.topN ?? '—';
+      document.getElementById('statState').textContent = meta.sourceState ?? 'Loaded';
+      document.getElementById('statStateSub').textContent = meta.sourceStateSub ?? '';
+    }
+
+    function buildCell(bucketKey, rows, activityData) {
+      const config = BUCKET_CONFIG[bucketKey];
+      const summary = activityData?.executive_summary || '';
+      const themes = activityData?.themes || [];
+      const maxFreq = Math.max(1, ...rows.map(r => Number(r.frequency || 0)));
+
+      const bubbles = rows.map(row => {
+        const freq = Number(row.frequency || 0);
+        const size = 82 + (freq / maxFreq) * 34;
+        const name = escapeHtml(row.name || row.ticker || '');
+        const ticker = escapeHtml(row.ticker || '');
+        return `
+          <div class="bubble" style="width:${size}px;height:${size}px;">
+            <div class="bubble-name">${name}</div>
+            <div class="bubble-meta">${ticker} · ${freq}</div>
+          </div>
+        `;
+      }).join('');
+
+      const themesHtml = themes.slice(0, 4).map(theme => `
+        <div class="theme-chip">
+          <span class="dot ${config.colorClass}"></span>
+          <div>
+            <strong>${escapeHtml(theme.label || 'Thème')}</strong>
+            <p>${escapeHtml((theme.keywords || []).slice(0, 5).join(' · '))}</p>
+          </div>
+        </div>
+      `).join('');
+
+      return `
+        <section class="quad-cell">
+          <div class="cell-topline">
+            <div>
+              <div class="cell-kicker">${config.kicker}</div>
+              <h3 class="cell-title">${config.title}</h3>
+            </div>
+            <span class="dot ${config.colorClass}"></span>
+          </div>
+          <div class="cell-summary">${escapeHtml(summary)}</div>
+          <div class="ticker-cloud">${bubbles || '<div class="hint">Aucune donnée</div>'}</div>
+          <div class="themes">${themesHtml}</div>
+        </section>
+      `;
+    }
+
+    function renderStocksQuadrant(rankings) {
+      const host = document.getElementById('stocksQuadrant');
+      const activities = currentData.activities || {};
+      const cells = ['bull_winners', 'bear_winners', 'bull_losers', 'bear_losers']
+        .map(key => buildCell(key, hydrateNames(rankings[key] || []), activities[key] || {}))
+        .join('');
+      host.innerHTML = `
+        <div class="axis-label axis-top">Fréquence d’apparition dans le 90e percentile</div>
+        <div class="axis-label axis-bottom">Fréquence d’apparition dans le 10e percentile</div>
+        <div class="axis-label axis-left">Marché haussier</div>
+        <div class="axis-label axis-right">Marché baissier</div>
+        ${cells}
+      `;
+    }
+
+    function renderActivitiesQuadrant(activities) {
+      const host = document.getElementById('activitiesQuadrant');
+      const cells = ['bull_winners', 'bear_winners', 'bull_losers', 'bear_losers'].map(key => {
+        const config = BUCKET_CONFIG[key];
+        const data = activities[key] || {};
+        const themes = data.themes || [];
+        const themeHtml = themes.slice(0, 6).map(theme => `
+          <div class="theme-chip">
+            <span class="dot ${config.colorClass}"></span>
+            <div>
+              <strong>${escapeHtml(theme.label || 'Thème')}</strong>
+              <p>${escapeHtml((theme.keywords || []).join(' · '))}</p>
+            </div>
+          </div>
+        `).join('');
+        return `
+          <section class="quad-cell">
+            <div class="cell-topline">
+              <div>
+                <div class="cell-kicker">${config.kicker}</div>
+                <h3 class="cell-title">${config.title}</h3>
+              </div>
+              <span class="dot ${config.colorClass}"></span>
+            </div>
+            <div class="cell-summary">${escapeHtml(data.executive_summary || '')}</div>
+            <div class="themes">${themeHtml || '<div class="hint">Aucun thème</div>'}</div>
+          </section>
+        `;
+      }).join('');
+
+      host.innerHTML = `
+        <div class="axis-label axis-top">Activités liées aux surperformances</div>
+        <div class="axis-label axis-bottom">Activités liées aux sous-performances</div>
+        <div class="axis-label axis-left">Marché haussier</div>
+        <div class="axis-label axis-right">Marché baissier</div>
+        ${cells}
+      `;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    async function loadFolder(files) {
+      const byName = new Map();
+      for (const file of files) {
+        byName.set(file.name, file);
+      }
+
+      const required = [
+        'activity_quadrant.json',
+        'ranking_bull_winners.csv',
+        'ranking_bear_winners.csv',
+        'ranking_bull_losers.csv',
+        'ranking_bear_losers.csv'
+      ];
+
+      const missing = required.filter(name => !byName.has(name));
+      if (missing.length) {
+        setStatus(`Fichiers manquants : ${missing.join(', ')}`);
+        return;
+      }
+
+      const jsonText = await byName.get('activity_quadrant.json').text();
+      const activityJson = JSON.parse(jsonText);
+
+      const rankings = {};
+      for (const bucket of ['bull_winners', 'bear_winners', 'bull_losers', 'bear_losers']) {
+        const csvText = await byName.get(`ranking_${bucket}.csv`).text();
+        rankings[bucket] = parseCSV(csvText).map(row => ({
+          ticker: row.ticker,
+          name: row.name,
+          frequency: Number(row.frequency || 0)
+        }));
+      }
+
+      let universe = null;
+      if (byName.has('counts_by_stock.csv')) {
+        const countsRows = parseCSV(await byName.get('counts_by_stock.csv').text());
+        universe = countsRows.length || null;
+      }
+
+      let lookback = null;
+      if (byName.has('daily_percentile_thresholds.csv')) {
+        const dailyRows = parseCSV(await byName.get('daily_percentile_thresholds.csv').text());
+        lookback = dailyRows.length || null;
+      }
+
+      const topN = Math.max(...Object.values(rankings).map(arr => arr.length));
+
+      currentData = {
+        rankings,
+        activities: activityJson,
+        meta: {
+          universe,
+          lookback,
+          topN,
+          sourceState: 'Loaded',
+          sourceStateSub: `${files.length} fichier(s) lus depuis le dossier sélectionné.`
+        }
+      };
+
+      setStatus('Dossier chargé avec succès. Les noms affichés dans le quadrant actions viennent des CSV de ranking ou du fichier constituents chargé séparément.');
+      renderAll();
+    }
+
+    async function loadConstituents(file) {
+      if (!file) return;
+      const rows = parseCSV(await file.text());
+      constituentsMap = new Map(rows.map(r => [r.ticker, r.name]));
+      setStatus(`CSV constituents chargé : ${rows.length} lignes. Mapping ticker → nom disponible.`);
+      renderAll();
+    }
+
+    folderPicker.addEventListener('change', async (event) => {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      await loadFolder(files);
+    });
+
+    constituentsPicker.addEventListener('change', async (event) => {
+      const file = event.target.files?.[0];
+      await loadConstituents(file);
+    });
+
+    loadDemoBtn.addEventListener('click', () => {
+      currentData = structuredClone(demoData);
+      setStatus('Démo intégrée chargée.');
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
