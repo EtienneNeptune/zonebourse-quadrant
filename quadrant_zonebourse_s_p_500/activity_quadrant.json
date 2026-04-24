@@ -1,123 +1,601 @@
 {
   "bull_winners": {
     "bucket": "Top performers en marché haussier",
-    "executive_summary": "Le groupe est dominé par des valeurs technologiques cycliques et de croissance, centrées sur l'infrastructure numérique: semi-conducteurs, serveurs IA, stockage, réseaux optiques et équipements IT. Un second bloc regroupe les plateformes logicielles et transactionnelles à forte scalabilité, comme l'adtech et le courtage électronique. Enfin, quelques valeurs plus discrétionnaires ou médias complètent l'ensemble, avec les croisières et le streaming/contenus. Globalement, les thèmes les plus récurrents sont l'IA, les datacenters, la connectivité et les plateformes numériques.",
+    "executive_summary": "Le groupe est très concentré sur l'infrastructure technologique de cycle haussier, avec une dominante nette autour du stockage de données, de la mémoire/semi-conducteurs, des équipements et matériaux de fabrication de puces, ainsi que des réseaux optiques pour datacenters et cloud. Les moteurs transverses les plus visibles sont l'essor de l'IA, des datacenters, du cloud et de la demande en bande passante, complétés par des expositions à l'industrie laser/photonique, à l'automatisation logicielle réseau et à la robotique industrielle.",
     "themes": [
       {
-        "label": "Semi-conducteurs",
+        "label": "Stockage de données",
         "keywords": [
-          "semi-conducteurs",
-          "CPU",
-          "GPU",
-          "foundry",
-          "wafer",
-          "NAND flash"
-        ],
-        "rationale": "Conception, fabrication ou composants clés de puces et mémoire.",
-        "companies": [
-          "INTC",
-          "SNDK",
-          "GLW"
-        ]
-      },
-      {
-        "label": "Serveurs IA et datacenters",
-        "keywords": [
-          "serveurs IA",
-          "datacenter",
-          "HPC",
-          "inférence",
-          "training",
-          "rack-scale"
-        ],
-        "rationale": "Infrastructure de calcul pour l'IA, le cloud et les centres de données.",
-        "companies": [
-          "SMCI",
-          "DELL",
-          "INTC"
-        ]
-      },
-      {
-        "label": "Stockage et mémoire",
-        "keywords": [
+          "HDD",
           "SSD",
-          "stockage flash",
-          "mémoire NAND",
-          "stockage embarqué",
-          "baies de stockage"
+          "stockage externe",
+          "NAS",
+          "plateformes de stockage",
+          "infrastructure de données"
         ],
-        "rationale": "Solutions de stockage pour PC, mobile, entreprise et cloud.",
+        "rationale": "Thème le plus récurrent, centré sur les supports et systèmes de stockage.",
         "companies": [
           "SNDK",
-          "DELL",
-          "SMCI"
+          "STX",
+          "WDC",
+          "MU"
         ]
       },
       {
-        "label": "Réseaux et connectivité optique",
+        "label": "Mémoire flash et DRAM",
         "keywords": [
-          "fibre optique",
-          "réseaux optiques",
-          "switching",
-          "routing",
+          "NAND",
+          "DRAM",
+          "HBM",
+          "LPDDR",
+          "mémoire mobile",
+          "mémoire datacenter"
+        ],
+        "rationale": "Exposition directe aux composants mémoire clés pour IA, mobile et serveurs.",
+        "companies": [
+          "SNDK",
+          "MU"
+        ]
+      },
+      {
+        "label": "Réseaux optiques et interconnexions",
+        "keywords": [
+          "optique",
           "transceivers",
-          "télécoms"
+          "packet-optical",
+          "coherent routing",
+          "switching",
+          "interconnect"
         ],
-        "rationale": "Équipements et composants de transport de données à haut débit.",
+        "rationale": "Technologies réseau critiques pour transporter les flux cloud et datacenter.",
         "companies": [
-          "GLW",
-          "CIEN",
-          "DELL",
-          "INTC"
+          "COHR",
+          "LITE",
+          "CIEN"
         ]
       },
       {
-        "label": "Matériaux avancés et verre technique",
+        "label": "Photonique et composants optoélectroniques",
         "keywords": [
-          "verre technique",
-          "céramiques",
-          "substrats",
-          "matériaux spécialisés",
-          "optique de précision"
+          "photonique",
+          "optoélectronique",
+          "chips optiques",
+          "modules optiques",
+          "composants optiques",
+          "semi-conducteurs optiques"
         ],
-        "rationale": "Matériaux industriels différenciés pour électronique, auto et industrie.",
+        "rationale": "Sous-segment spécialisé des composants avancés pour communications et IA.",
         "companies": [
-          "GLW"
+          "COHR",
+          "LITE"
         ]
       },
       {
-        "label": "PC et matériel informatique",
+        "label": "Lasers industriels",
         "keywords": [
-          "PC",
-          "notebooks",
-          "desktops",
-          "workstations",
-          "périphériques",
-          "hardware client"
+          "lasers à fibre",
+          "lasers solides",
+          "CO2 lasers",
+          "excimer",
+          "découpe industrielle",
+          "fabrication de précision"
         ],
-        "rationale": "Équipements informatiques destinés aux entreprises et aux consommateurs.",
+        "rationale": "Présence significative de systèmes laser utilisés dans l'industrie avancée.",
         "companies": [
-          "DELL",
-          "INTC"
+          "COHR",
+          "LITE"
         ]
       },
       {
-        "label": "Logiciels d'infrastructure réseau",
+        "label": "Équipements de fabrication des semi-conducteurs",
         "keywords": [
-          "automation",
+          "wafer fab equipment",
+          "dépôt",
+          "gravure",
+          "nettoyage wafer",
+          "CVD",
+          "ALD"
+        ],
+        "rationale": "Activités en amont de la production de puces, à forte sensibilité au cycle capex semi.",
+        "companies": [
+          "LRCX"
+        ]
+      },
+      {
+        "label": "Matériaux et chimie pour semi-conducteurs",
+        "keywords": [
+          "CMP",
+          "slurries",
+          "photoresists",
+          "cleaners",
+          "packaging dielectrics",
+          "matériaux thermiques"
+        ],
+        "rationale": "Consommables et matériaux indispensables aux procédés et au packaging avancé.",
+        "companies": [
+          "Q"
+        ]
+      },
+      {
+        "label": "Test et contrôle des semi-conducteurs",
+        "keywords": [
+          "automated test equipment",
+          "wafer test",
+          "package test",
+          "system-level test",
+          "test mémoire",
+          "ATE"
+        ],
+        "rationale": "Validation et rendement des puces sur toute la chaîne de production.",
+        "companies": [
+          "TER"
+        ]
+      },
+      {
+        "label": "Infrastructure cloud et datacenters",
+        "keywords": [
+          "cloud",
+          "datacenter",
+          "AI/ML infrastructure",
+          "private cloud",
+          "edge-to-cloud",
+          "serveurs"
+        ],
+        "rationale": "Marchés finaux communs soutenant la demande de stockage, réseau et composants.",
+        "companies": [
+          "SNDK",
+          "STX",
+          "MU",
+          "LITE"
+        ]
+      },
+      {
+        "label": "Logiciels réseau et automatisation",
+        "keywords": [
           "orchestration",
-          "network software",
+          "network control",
+          "automation software",
           "analytics",
-          "contrôle réseau",
-          "services logiciels"
+          "software subscriptions",
+          "assurance réseau"
         ],
-        "rationale": "Couches logicielles pour piloter, optimiser et automatiser les réseaux.",
+        "rationale": "Couche logicielle récurrente venant compléter les plateformes réseau.",
         "companies": [
           "CIEN"
         ]
       },
       {
-        "label": "Publicité numérique et monétisation d'apps",
+        "label": "Robotique industrielle",
+        "keywords": [
+          "robots collaboratifs",
+          "AMR",
+          "automatisation",
+          "logistique",
+          "bras robotiques",
+          "industrie"
+        ],
+        "rationale": "Diversification vers l'automatisation physique des opérations industrielles.",
+        "companies": [
+          "TER"
+        ]
+      }
+    ]
+  },
+  "bear_winners": {
+    "bucket": "Top performers en marché baissier",
+    "executive_summary": "Le groupe est dominé par deux blocs très nets: l'exploration-production d'hydrocarbures et la chimie de base/matériaux. En complément, quelques valeurs technologiques exposées aux infrastructures numériques et industrielles ressortent via les composants optiques/photoniques et le stockage flash. La surperformance défensive de cet ensemble semble donc surtout tirée par les matières premières, l'énergie et des activités industrielles en amont.",
+    "themes": [
+      {
+        "label": "Pétrole & gaz amont",
+        "keywords": [
+          "exploration",
+          "production",
+          "pétrole",
+          "gaz naturel",
+          "NGL",
+          "réserves onshore"
+        ],
+        "rationale": "Activité dominante d'exploration-développement-production d'hydrocarbures.",
+        "companies": [
+          "APA",
+          "CTRA",
+          "OXY",
+          "DVN",
+          "FANG"
+        ]
+      },
+      {
+        "label": "Bassins américains onshore",
+        "keywords": [
+          "Permian",
+          "Delaware Basin",
+          "Midland Basin",
+          "Anadarko",
+          "Marcellus",
+          "Eagle Ford"
+        ],
+        "rationale": "Forte concentration sur les bassins terrestres américains majeurs.",
+        "companies": [
+          "CTRA",
+          "DVN",
+          "FANG"
+        ]
+      },
+      {
+        "label": "Midstream & commercialisation énergie",
+        "keywords": [
+          "gathering",
+          "transport",
+          "stockage",
+          "processing",
+          "marketing",
+          "midstream"
+        ],
+        "rationale": "Présence d'infrastructures et services aval/mi-chaîne liés aux hydrocarbures.",
+        "companies": [
+          "CTRA",
+          "OXY"
+        ]
+      },
+      {
+        "label": "Engrais azotés",
+        "keywords": [
+          "ammoniac",
+          "urée",
+          "UAN",
+          "nitrate d'ammonium",
+          "azote",
+          "fertilisants"
+        ],
+        "rationale": "Production d'intrants azotés pour l'agriculture et l'industrie.",
+        "companies": [
+          "CF"
+        ]
+      },
+      {
+        "label": "Pétrochimie de base",
+        "keywords": [
+          "éthylène",
+          "propylène",
+          "aromatiques",
+          "oléfines",
+          "intermédiaires chimiques",
+          "dérivés"
+        ],
+        "rationale": "Fabrication de molécules de base servant d'intrants à de nombreuses chaînes industrielles.",
+        "companies": [
+          "DOW",
+          "LYB"
+        ]
+      },
+      {
+        "label": "Plastiques & polyoléfines",
+        "keywords": [
+          "polyéthylène",
+          "polypropylène",
+          "polyoléfines",
+          "plastiques d'emballage",
+          "résines",
+          "compounds"
+        ],
+        "rationale": "Exposition importante aux polymères et solutions plastiques.",
+        "companies": [
+          "DOW",
+          "LYB"
+        ]
+      },
+      {
+        "label": "Matériaux de spécialité & revêtements",
+        "keywords": [
+          "polyuréthanes",
+          "coatings",
+          "adhésifs",
+          "siloxanes",
+          "élastomères",
+          "construction chemicals"
+        ],
+        "rationale": "Portefeuilles orientés matériaux de performance pour industrie et construction.",
+        "companies": [
+          "DOW",
+          "LYB"
+        ]
+      },
+      {
+        "label": "Photonique & optique réseau",
+        "keywords": [
+          "photonique",
+          "optique",
+          "chips optiques",
+          "modules réseau",
+          "datacenter",
+          "cloud networking"
+        ],
+        "rationale": "Composants optiques destinés aux réseaux et infrastructures cloud/IA.",
+        "companies": [
+          "LITE"
+        ]
+      },
+      {
+        "label": "Lasers industriels",
+        "keywords": [
+          "lasers à fibre",
+          "diode lasers",
+          "solid-state lasers",
+          "fabrication semi-conducteurs",
+          "EV batteries",
+          "display"
+        ],
+        "rationale": "Équipements photoniques utilisés dans les procédés de fabrication avancés.",
+        "companies": [
+          "LITE"
+        ]
+      },
+      {
+        "label": "Stockage mémoire flash",
+        "keywords": [
+          "NAND flash",
+          "SSD",
+          "stockage embarqué",
+          "cartes mémoire",
+          "USB drives",
+          "wafers"
+        ],
+        "rationale": "Activité centrée sur les solutions de stockage à mémoire flash.",
+        "companies": [
+          "SNDK"
+        ]
+      },
+      {
+        "label": "Exposition data center & appareils connectés",
+        "keywords": [
+          "datacenters",
+          "cloud providers",
+          "PC",
+          "mobile",
+          "IoT",
+          "automobile"
+        ],
+        "rationale": "Clients finaux liés à l'infrastructure numérique et aux terminaux connectés.",
+        "companies": [
+          "LITE",
+          "SNDK"
+        ]
+      }
+    ]
+  },
+  "bull_losers": {
+    "bucket": "Worst performers en marché haussier",
+    "executive_summary": "L’échantillon est très dispersé, avec une dominante de modèles exposés aux cycles et à la technologie. Les thèmes les plus visibles sont l’énergie amont, les plateformes logicielles cloud/SaaS, la publicité digitale, ainsi que plusieurs activités de niche défensives ou spécialisées (engrais, assurance, sécurité publique, crypto, produits alimentaires).",
+    "themes": [
+      {
+        "label": "Exploration & production d’hydrocarbures",
+        "keywords": [
+          "E&P",
+          "gaz naturel",
+          "pétrole",
+          "NGL",
+          "exploration",
+          "production",
+          "shale"
+        ],
+        "rationale": "Producteurs indépendants d’hydrocarbures en amont.",
+        "companies": [
+          "EXE",
+          "APA"
+        ]
+      },
+      {
+        "label": "Logiciels cloud et workflows d’entreprise",
+        "keywords": [
+          "SaaS",
+          "cloud",
+          "workflows numériques",
+          "ITSM",
+          "automatisation",
+          "plateforme entreprise",
+          "gestion des services"
+        ],
+        "rationale": "Logiciels récurrents pour opérations et processus d’entreprise.",
+        "companies": [
+          "NOW"
+        ]
+      },
+      {
+        "label": "Publicité digitale et adtech",
+        "keywords": [
+          "adtech",
+          "publicité programmatique",
+          "campagnes digitales",
+          "CTV",
+          "monétisation",
+          "marketing",
+          "enchères temps réel"
+        ],
+        "rationale": "Plateformes technologiques d’achat, d’optimisation et de monétisation publicitaire.",
+        "companies": [
+          "TTD",
+          "APP"
+        ]
+      },
+      {
+        "label": "Agrochimie et engrais azotés",
+        "keywords": [
+          "ammoniac",
+          "urée",
+          "UAN",
+          "nitrate d’ammonium",
+          "engrais",
+          "azote",
+          "chimie industrielle"
+        ],
+        "rationale": "Production d’intrants agricoles et chimiques à base d’azote.",
+        "companies": [
+          "CF"
+        ]
+      },
+      {
+        "label": "Assurance et services de souscription",
+        "keywords": [
+          "assurance",
+          "souscription",
+          "renouvellement de polices",
+          "support administratif",
+          "services aux agents",
+          "processing"
+        ],
+        "rationale": "Services opérationnels et de gestion liés à l’assurance.",
+        "companies": [
+          "ERIE"
+        ]
+      },
+      {
+        "label": "Sécurité publique et preuves numériques",
+        "keywords": [
+          "TASER",
+          "body cameras",
+          "preuves numériques",
+          "SaaS sécurité publique",
+          "forces de l’ordre",
+          "vidéo",
+          "équipements connectés"
+        ],
+        "rationale": "Solutions intégrées matériel + logiciel pour forces de l’ordre.",
+        "companies": [
+          "AXON"
+        ]
+      },
+      {
+        "label": "Crypto et infrastructure d’échange",
+        "keywords": [
+          "crypto-actifs",
+          "courtage",
+          "plateforme d’échange",
+          "liquidité",
+          "institutionnels",
+          "wallet",
+          "onchain"
+        ],
+        "rationale": "Infrastructure financière centrée sur les actifs numériques.",
+        "companies": [
+          "COIN"
+        ]
+      },
+      {
+        "label": "Biens de consommation alimentaires",
+        "keywords": [
+          "produits alimentaires",
+          "marques",
+          "céréales",
+          "snacking",
+          "surgelés",
+          "foodservice",
+          "distribution retail"
+        ],
+        "rationale": "Portefeuille de marques alimentaires grand public.",
+        "companies": [
+          "GIS"
+        ]
+      },
+      {
+        "label": "Nutrition animale et pet food",
+        "keywords": [
+          "pet food",
+          "alimentation animale",
+          "chien",
+          "chat",
+          "marques premium",
+          "animal de compagnie"
+        ],
+        "rationale": "Exposition spécifique à la consommation liée aux animaux de compagnie.",
+        "companies": [
+          "GIS"
+        ]
+      }
+    ]
+  },
+  "bear_losers": {
+    "bucket": "Worst performers en marché baissier",
+    "executive_summary": "Le groupe est dominé par des valeurs de croissance et de technologie à bêta élevé, avec une forte exposition aux infrastructures numériques, aux semi-conducteurs, au stockage de données, à l’IA et aux plateformes transactionnelles. Plusieurs sociétés combinent des modèles cycliques, dépendants des volumes ou des dépenses d’investissement, ce qui explique leur sensibilité accrue en marché baissier. Les thèmes les plus récurrents sont l’infrastructure informatique/IA, les semi-conducteurs, le stockage, les plateformes financières/crypto, ainsi que les modèles numériques à forte intensité de données.",
+    "themes": [
+      {
+        "label": "Courtage et services financiers digitaux",
+        "keywords": [
+          "courtage en ligne",
+          "investissement grand public",
+          "ETF",
+          "trading sur marge",
+          "cartes et comptes",
+          "fintech"
+        ],
+        "rationale": "Plateforme financière orientée trading et services bancaires/épargne.",
+        "companies": [
+          "HOOD"
+        ]
+      },
+      {
+        "label": "Crypto-actifs et infrastructure on-chain",
+        "keywords": [
+          "crypto-actifs",
+          "brokerage crypto",
+          "liquidité",
+          "institutionnels",
+          "wallet",
+          "on-chain"
+        ],
+        "rationale": "Exposition directe à l’écosystème crypto et à ses volumes.",
+        "companies": [
+          "COIN",
+          "HOOD"
+        ]
+      },
+      {
+        "label": "Serveurs IA et infrastructure datacenter",
+        "keywords": [
+          "serveurs",
+          "GPU",
+          "datacenter",
+          "HPC",
+          "cloud",
+          "rack-scale",
+          "edge computing"
+        ],
+        "rationale": "Fournit l’infrastructure matérielle pour IA, cloud et calcul intensif.",
+        "companies": [
+          "SMCI"
+        ]
+      },
+      {
+        "label": "Logiciels d’IA analytique et décisionnelle",
+        "keywords": [
+          "plateforme de données",
+          "IA",
+          "LLM",
+          "analyse",
+          "automatisation",
+          "logiciels d’entreprise"
+        ],
+        "rationale": "Logiciels transformant les données en aide à la décision et en automatisation.",
+        "companies": [
+          "PLTR"
+        ]
+      },
+      {
+        "label": "Défense, renseignement et sécurité",
+        "keywords": [
+          "défense",
+          "renseignement",
+          "contre-terrorisme",
+          "opérations",
+          "ISR",
+          "situational awareness"
+        ],
+        "rationale": "Cas d’usage gouvernementaux et militaires à forte criticité.",
+        "companies": [
+          "PLTR"
+        ]
+      },
+      {
+        "label": "Publicité numérique et monétisation d’apps",
         "keywords": [
           "adtech",
           "publicité mobile",
@@ -126,580 +604,85 @@
           "CTV",
           "monétisation"
         ],
-        "rationale": "Plateformes publicitaires et de mesure pour développeurs et annonceurs.",
+        "rationale": "Modèle basé sur l’optimisation publicitaire et l’acquisition d’utilisateurs.",
         "companies": [
           "APP"
         ]
       },
       {
-        "label": "Courtage électronique et fintech",
+        "label": "E-commerce automobile et financement",
         "keywords": [
-          "courtage en ligne",
-          "trading",
-          "API",
-          "prime brokerage",
-          "margin lending",
-          "multi-actifs"
+          "voitures d’occasion",
+          "e-commerce",
+          "financement auto",
+          "reconditionnement",
+          "logistique",
+          "enchères"
         ],
-        "rationale": "Plateforme automatisée d'exécution et de services financiers.",
+        "rationale": "Plateforme transactionnelle de vente auto avec services intégrés.",
         "companies": [
-          "IBKR"
+          "CVNA"
         ]
       },
       {
-        "label": "Médias, streaming et contenus",
+        "label": "Matériaux et chimies pour semi-conducteurs",
         "keywords": [
-          "streaming",
-          "studios",
-          "TV",
-          "cinéma",
-          "publicité média",
-          "contenus"
+          "CMP",
+          "photoresists",
+          "slurries",
+          "nettoyage wafer",
+          "packaging",
+          "matériaux électroniques"
         ],
-        "rationale": "Production, diffusion et monétisation de contenus audiovisuels.",
+        "rationale": "Consommables et matériaux critiques pour la fabrication de puces.",
         "companies": [
-          "PSKY"
+          "Q"
         ]
       },
       {
-        "label": "Croisières et loisirs",
+        "label": "Équipements de fabrication de semi-conducteurs",
         "keywords": [
-          "croisières",
-          "voyages",
-          "hospitality",
-          "loisirs",
-          "excursions",
-          "tourisme"
+          "wafer fab equipment",
+          "dépôt",
+          "gravure",
+          "nettoyage",
+          "CVD",
+          "service pièces"
         ],
-        "rationale": "Offres de vacances expérientielles et services embarqués.",
+        "rationale": "Capex industriel indispensable à la production de semi-conducteurs.",
         "companies": [
-          "NCLH"
+          "LRCX"
         ]
       },
       {
-        "label": "Santé et équipements de laboratoire",
+        "label": "Mémoire flash et stockage NAND",
         "keywords": [
-          "life sciences",
-          "labware",
-          "cell culture",
-          "consommables de laboratoire",
-          "verrerie pharma"
-        ],
-        "rationale": "Exposition aux sciences de la vie via consommables et équipements de laboratoire.",
-        "companies": [
-          "GLW"
-        ]
-      }
-    ]
-  },
-  "bear_winners": {
-    "bucket": "Top performers en marché baissier",
-    "executive_summary": "Le groupe est dominé par deux blocs très nets: l’énergie amont (exploration/production d’hydrocarbures, surtout pétrole et gaz nord-américains) et la chimie de base/spécialités (oléfines, polyoléfines, engrais azotés, matériaux). Un sous-ensemble plus réduit est exposé aux infrastructures de réseaux télécom/datacenter et aux composants photoniques/lasers. Les thèmes les plus récurrents sont donc les matières premières, les actifs industriels lourds et les activités B2B cycliques.",
-    "themes": [
-      {
-        "label": "Exploration-production pétrole et gaz",
-        "keywords": [
-          "exploration",
-          "production",
-          "pétrole",
-          "gaz naturel",
-          "hydrocarbures",
-          "E&P",
-          "réserves onshore"
-        ],
-        "rationale": "Thème dominant: producteurs indépendants focalisés sur l’amont pétrolier et gazier.",
-        "companies": [
-          "APA",
-          "FANG",
-          "OXY",
-          "COP",
-          "CTRA"
-        ]
-      },
-      {
-        "label": "Bassins non conventionnels américains",
-        "keywords": [
-          "Permian Basin",
-          "Delaware Basin",
-          "Midland Basin",
-          "shale",
-          "onshore US",
-          "formations non conventionnelles"
-        ],
-        "rationale": "Forte concentration d’actifs dans les grands bassins de schiste américains.",
-        "companies": [
-          "FANG",
-          "CTRA",
-          "COP"
-        ]
-      },
-      {
-        "label": "Gaz naturel, NGL et GNL",
-        "keywords": [
-          "gaz naturel",
-          "NGL",
-          "GNL",
-          "condensats",
-          "liquides de gaz naturel",
-          "monétisation du gaz"
-        ],
-        "rationale": "Plusieurs sociétés ont une exposition importante à la chaîne gaz et liquides associés.",
-        "companies": [
-          "APA",
-          "OXY",
-          "COP",
-          "CTRA"
-        ]
-      },
-      {
-        "label": "Midstream et commercialisation énergie",
-        "keywords": [
-          "gathering",
-          "processing",
-          "transport",
-          "stockage",
-          "midstream",
-          "marketing",
-          "pipelines"
-        ],
-        "rationale": "Certaines entreprises combinent production et infrastructure/logistique énergétique.",
-        "companies": [
-          "OXY",
-          "CTRA",
-          "COP"
-        ]
-      },
-      {
-        "label": "Chimie de base et pétrochimie",
-        "keywords": [
-          "oléfines",
-          "aromatiques",
-          "intermédiaires chimiques",
-          "pétrochimie",
-          "éthylène",
-          "propylène",
-          "dérivés"
-        ],
-        "rationale": "Grand thème industriel autour des molécules de base et dérivés chimiques.",
-        "companies": [
-          "DOW",
-          "LYB"
-        ]
-      },
-      {
-        "label": "Polymères et plastiques",
-        "keywords": [
-          "polyoléfines",
-          "polyéthylène",
-          "polypropylène",
-          "plastiques de spécialité",
-          "composites",
-          "packaging"
-        ],
-        "rationale": "Activités centrées sur les résines, polymères et matériaux pour emballage/industrie.",
-        "companies": [
-          "DOW",
-          "LYB"
-        ]
-      },
-      {
-        "label": "Engrais azotés",
-        "keywords": [
-          "ammoniac",
-          "urée",
-          "UAN",
-          "nitrate d’ammonium",
-          "azote",
-          "fertilisants"
-        ],
-        "rationale": "Exposition spécifique à la nutrition des cultures et aux intrants agricoles.",
-        "companies": [
-          "CF"
-        ]
-      },
-      {
-        "label": "Matériaux de performance et revêtements",
-        "keywords": [
-          "matériaux avancés",
-          "revêtements",
-          "adhésifs",
-          "élastomères",
-          "polyuréthanes",
-          "siloxanes"
-        ],
-        "rationale": "Portefeuilles orientés vers applications industrielles à plus forte valeur ajoutée.",
-        "companies": [
-          "DOW",
-          "LYB",
-          "COHR"
-        ]
-      },
-      {
-        "label": "Équipements réseaux télécom",
-        "keywords": [
-          "réseaux optiques",
-          "routage",
-          "switching",
-          "packet-optical",
-          "transceivers",
-          "infrastructure télécom"
-        ],
-        "rationale": "Fournisseurs d’équipements et composants pour opérateurs télécom et datacenters.",
-        "companies": [
-          "CIEN",
-          "COHR"
-        ]
-      },
-      {
-        "label": "Logiciels et services réseau",
-        "keywords": [
-          "automation software",
-          "orchestration",
-          "analytics",
-          "contrôle réseau",
-          "abonnements logiciels",
-          "services professionnels"
-        ],
-        "rationale": "Présence de revenus logiciels/services autour de la gestion et l’automatisation réseau.",
-        "companies": [
-          "CIEN"
-        ]
-      },
-      {
-        "label": "Photonique, optoélectronique et lasers",
-        "keywords": [
-          "photonique",
-          "optoélectronique",
-          "lasers",
-          "optiques",
-          "composants semi-conducteurs",
-          "instrumentation"
-        ],
-        "rationale": "Spécialisation dans les composants et systèmes photoniques industriels et télécom.",
-        "companies": [
-          "COHR"
-        ]
-      }
-    ]
-  },
-  "bull_losers": {
-    "bucket": "Worst performers en marché haussier",
-    "executive_summary": "Le groupe est dominé par des activités cycliques et sensibles aux matières premières, avec une forte présence de la chimie de base, de l’énergie fossile et des intrants industriels. Un second bloc regroupe des modèles B2B d’information, d’analytics et de services technologiques spécialisés. Les sociétés apparaissent globalement exposées soit aux cycles industriels/commodities, soit à des niches de données et d’infrastructure logicielle moins directement corrélées à la dynamique d’un marché haussier orienté croissance.",
-    "themes": [
-      {
-        "label": "Chimie de base et pétrochimie",
-        "keywords": [
-          "pétrochimie",
-          "oléfines",
-          "polyoléfines",
-          "éthylène",
-          "propylène",
-          "intermédiaires chimiques"
-        ],
-        "rationale": "Production de commodités chimiques et dérivés industriels.",
-        "companies": [
-          "DOW",
-          "LYB"
-        ]
-      },
-      {
-        "label": "Polymères et plastiques de spécialité",
-        "keywords": [
-          "plastiques",
-          "polyéthylène",
-          "polypropylène",
-          "polymères",
-          "composites",
-          "adhésifs",
-          "revêtements"
-        ],
-        "rationale": "Matériaux polymères pour emballage, construction et industrie.",
-        "companies": [
-          "DOW",
-          "LYB"
-        ]
-      },
-      {
-        "label": "Raffinage et carburants",
-        "keywords": [
-          "raffinage",
-          "essence",
-          "diesel",
-          "kérosène",
-          "asphalte",
-          "produits pétroliers"
-        ],
-        "rationale": "Transformation du brut en carburants de transport.",
-        "companies": [
-          "VLO"
-        ]
-      },
-      {
-        "label": "Gaz naturel et E&P",
-        "keywords": [
-          "gaz naturel",
-          "exploration",
-          "production",
-          "shale",
-          "NGL",
-          "midstream"
-        ],
-        "rationale": "Extraction et commercialisation d’hydrocarbures, surtout gaziers.",
-        "companies": [
-          "EQT",
-          "EXE"
-        ]
-      },
-      {
-        "label": "Carburants bas carbone et biocarburants",
-        "keywords": [
-          "diesel renouvelable",
-          "éthanol",
-          "SAF",
-          "naphta renouvelable",
-          "bas carbone"
-        ],
-        "rationale": "Production de carburants alternatifs et renouvelables.",
-        "companies": [
-          "VLO"
-        ]
-      },
-      {
-        "label": "Engrais azotés",
-        "keywords": [
-          "ammoniac",
-          "urée",
-          "UAN",
-          "nitrate d’ammonium",
-          "azote",
-          "fertilisants"
-        ],
-        "rationale": "Intrants agricoles liés à la chaîne azotée.",
-        "companies": [
-          "CF"
-        ]
-      },
-      {
-        "label": "Données et analytics assurance",
-        "keywords": [
-          "assurance",
-          "underwriting",
-          "sinistres",
-          "modélisation catastrophe",
-          "fraude",
-          "reinsurance"
-        ],
-        "rationale": "Logiciels et données spécialisés pour l’assurance.",
-        "companies": [
-          "VRSK"
-        ]
-      },
-      {
-        "label": "Données immobilières et marketplaces",
-        "keywords": [
-          "immobilier",
-          "marketplace",
-          "listings",
-          "analytics",
-          "leasing",
-          "transactions",
-          "proptech"
-        ],
-        "rationale": "Information immobilière professionnelle et plateformes d’annonces.",
-        "companies": [
-          "CSGP"
-        ]
-      },
-      {
-        "label": "Services IT et ingénierie logicielle",
-        "keywords": [
-          "développement logiciel",
-          "plateforme digitale",
-          "cloud",
-          "IA",
-          "cybersécurité",
-          "modernisation IT"
-        ],
-        "rationale": "Prestations de transformation numérique et d’ingénierie.",
-        "companies": [
-          "EPAM"
-        ]
-      },
-      {
-        "label": "Photonique et composants optiques",
-        "keywords": [
-          "photonique",
-          "optique",
-          "lasers",
-          "modules optiques",
-          "réseaux",
-          "data centers",
-          "composants"
-        ],
-        "rationale": "Composants optiques pour télécoms, cloud et industrie.",
-        "companies": [
-          "LITE"
-        ]
-      },
-      {
-        "label": "Exposition industrielle manufacturière",
-        "keywords": [
-          "infrastructure",
-          "automobile",
-          "emballage",
-          "construction",
-          "manufacturing",
-          "matériaux industriels"
-        ],
-        "rationale": "Ventes orientées vers des marchés finaux industriels cycliques.",
-        "companies": [
-          "DOW",
-          "LYB",
-          "LITE",
-          "CF",
-          "VLO"
-        ]
-      }
-    ]
-  },
-  "bear_losers": {
-    "bucket": "Worst performers en marché baissier",
-    "executive_summary": "Le groupe est dominé par des valeurs technologiques de croissance, surtout en cybersécurité, infrastructure cloud/IA et semi-conducteurs, dont la sensibilité au risque et aux multiples tend à être élevée en marché baissier. Le reste du panier mélange des activités cycliques ou discrétionnaires comme matériaux de construction, crypto, beauté premium, engrais et distribution discount. Les thèmes ressortent donc comme un mix de logiciels/infrastructure technologique et de secteurs exposés au cycle économique ou aux matières premières.",
-    "themes": [
-      {
-        "label": "Cybersécurité cloud",
-        "keywords": [
-          "cybersécurité",
-          "protection endpoint",
-          "sécurité cloud",
-          "SaaS",
-          "threat intelligence",
-          "SIEM"
-        ],
-        "rationale": "Plateformes logicielles de sécurité vendues par abonnement pour protéger réseaux, terminaux et cloud.",
-        "companies": [
-          "CRWD",
-          "PANW"
-        ]
-      },
-      {
-        "label": "Observabilité et monitoring",
-        "keywords": [
-          "observabilité",
-          "monitoring applicatif",
-          "log management",
-          "APM",
-          "incident response",
-          "cloud operations"
-        ],
-        "rationale": "Outils logiciels pour surveiller performance, logs, infrastructure et opérations cloud.",
-        "companies": [
-          "DDOG"
-        ]
-      },
-      {
-        "label": "Réseaux datacenter et IA",
-        "keywords": [
-          "networking",
-          "datacenter",
-          "cloud networking",
-          "switching",
-          "routing",
-          "infrastructure IA"
-        ],
-        "rationale": "Fournisseurs d'infrastructure réseau pour centres de données, cloud et charges IA.",
-        "companies": [
-          "ANET"
-        ]
-      },
-      {
-        "label": "Semi-conducteurs mémoire",
-        "keywords": [
-          "semi-conducteurs",
-          "DRAM",
           "NAND",
-          "mémoire",
-          "stockage",
-          "SSD"
+          "SSD",
+          "stockage embarqué",
+          "cartes mémoire",
+          "USB",
+          "wafers"
         ],
-        "rationale": "Fabrication et vente de composants mémoire et stockage pour data centers et appareils électroniques.",
+        "rationale": "Produits de mémoire flash pour terminaux, embarqué et datacenter.",
         "companies": [
-          "MU"
+          "SNDK"
         ]
       },
       {
-        "label": "Plateformes crypto",
+        "label": "Stockage de données HDD/SSD et edge-to-cloud",
         "keywords": [
-          "crypto-actifs",
-          "brokerage",
-          "exchange",
-          "liquidité",
-          "wallet",
-          "onchain"
+          "HDD",
+          "SSD",
+          "stockage de masse",
+          "NAS",
+          "infrastructure cloud",
+          "edge-to-cloud"
         ],
-        "rationale": "Plateformes financières donnant accès au trading et aux services de l'écosystème crypto.",
+        "rationale": "Solutions de stockage pour entreprises, OEM et usages grand public.",
         "companies": [
-          "COIN"
-        ]
-      },
-      {
-        "label": "Matériaux de construction résidentielle",
-        "keywords": [
-          "matériaux de construction",
-          "construction résidentielle",
-          "rénovation",
-          "charpente",
-          "bois d'ingénierie",
-          "maisons modulaires"
-        ],
-        "rationale": "Produits et services destinés aux constructeurs de logements neufs et à la rénovation.",
-        "companies": [
-          "BLDR"
-        ]
-      },
-      {
-        "label": "Distribution discount",
-        "keywords": [
-          "retail discount",
-          "produits de consommation",
-          "épicerie",
-          "articles ménagers",
-          "produits saisonniers",
-          "proximité"
-        ],
-        "rationale": "Commerce de détail à bas prix centré sur les biens du quotidien.",
-        "companies": [
-          "DG"
-        ]
-      },
-      {
-        "label": "Beauté et cosmétiques premium",
-        "keywords": [
-          "soin de la peau",
-          "maquillage",
-          "parfum",
-          "soins capillaires",
-          "marques premium",
-          "beauty"
-        ],
-        "rationale": "Portefeuilles de marques de beauté vendues en distribution sélective et direct-to-consumer.",
-        "companies": [
-          "EL"
-        ]
-      },
-      {
-        "label": "Engrais et nutriments agricoles",
-        "keywords": [
-          "engrais",
-          "phosphate",
-          "potasse",
-          "nutriments pour cultures",
-          "mines",
-          "agrochimie"
-        ],
-        "rationale": "Production minière et transformation d'intrants agricoles essentiels au rendement des cultures.",
-        "companies": [
-          "MOS"
+          "STX",
+          "SNDK"
         ]
       }
     ]
